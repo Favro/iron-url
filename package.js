@@ -5,21 +5,22 @@ Package.describe({
   git: 'https://github.com/iron-meteor/iron-url'
 });
 
-Package.on_use(function (api) {
-  api.versionsFrom('METEOR@0.9.2');
+Package.onUse(function (api) {
+  api.versionsFrom('METEOR@3.4');
 
   api.use('underscore');
 
   api.use('iron:core@1.0.11');
   api.imply('iron:core');
 
-  api.add_files('lib/compiler.js');
-  api.add_files('lib/url.js');
+  api.addFiles('lib/compiler.js');
+  api.addFiles('lib/url.js');
 });
 
-Package.on_test(function (api) {
+Package.onTest(function (api) {
+  api.versionsFrom('METEOR@3.4');
   api.use('iron:url');
   api.use('tinytest');
   api.use('test-helpers');
-  api.add_files('test/url_test.js', ['client', 'server']);
+  api.addFiles('test/url_test.js', ['client', 'server']);
 });
